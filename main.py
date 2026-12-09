@@ -27,6 +27,8 @@ def main() -> None:
         )
     if not LINE.strip():
         raise ValueError("entry must not be only whitespace")
+    if "\n" in LINE or "\r" in LINE:
+        raise ValueError("entry must be a single line")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(LINE)
